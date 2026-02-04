@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenline Ltd | Circular Construction Solutions</title>
+
+  <style>
+    :root {
+      --green-dark: #1b5e20;
+      --green-main: #2e7d32;
+      --green-light: #e8f5e9;
+      --gray: #666;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f7f9f8;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--green-dark);
+      padding: 15px 8%;
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .logo-area img {
+      height: 60px;
+      width: auto;
+      display: block;
+      padding: 8px 12px;
+    }
+
+    .brand-name {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      margin-left: auto;
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    nav ul li a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.7rem;
+      color: #fff;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    /* HERO */
+    header {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(27,94,32,0.78), rgba(27,94,32,0.78)),
+        url("background.jpeg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 8%;
+      color: #fff;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    header h1 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      margin-bottom: 20px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 90px 8%;
+      scroll-margin-top: 90px;
+    }
+
+    .section-title {
+      color: var(--green-dark);
+      font-size: clamp(1.7rem, 3vw, 2.1rem);
+      margin-bottom: 15px;
+    }
+
+    .section-sub {
+      color: var(--gray);
+      max-width: 760px;
+      margin-bottom: 40px;
+    }
+
+    /* GRID / CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card h3 {
+      color: var(--green-main);
+      margin-bottom: 12px;
+    }
+
+    /* PROCESS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .step {
+      background: var(--green-light);
+      padding: 25px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    /* MISSION */
+    .mission {
+      background: #fff;
+      border-left: 6px solid var(--green-main);
+      padding: 30px;
+      max-width: 900px;
+    }
+
+    /* CTA */
+    .cta {
+      background: var(--green-main);
+      color: #fff;
+      text-align: center;
+      padding: 80px 8%;
+    }
+
+    .cta button {
+      margin-top: 25px;
+      padding: 14px 32px;
+      border: none;
+      background: #fff;
+      color: var(--green-main);
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* CONTACT */
+    form {
+      max-width: 600px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background: var(--green-main);
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark);
+      color: #fff;
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .brand-name {
+        display: none;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 65px;
+        right: 8%;
+        background: var(--green-dark);
+        flex-direction: column;
+        width: 220px;
+        padding: 15px;
+        border-radius: 8px;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        margin: 15px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-area">
+    <img src="e550ef5e-b281-4eea-81eb-1d1ff7b759af_removalai_preview.png" alt="Greenline Ltd Logo">
+  </div>
+
+  <div class="brand-name">Greenline Ltd</div>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <ul id="nav-links">
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#services" onclick="closeMenu()">Services</a></li>
+    <li><a href="#process" onclick="closeMenu()">Process</a></li>
+    <li><a href="#impact" onclick="closeMenu()">Impact</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="hero-content">
+    <h1>Closing the Loop on Construction Waste</h1>
+    <p>
+      We transform construction and sanitation waste into sustainable,
+      high-quality building materials that support a cleaner,
+      more circular economy.
+    </p>
+  </div>
+</header>
+
+<section id="about">
+  <h2 class="section-title">Who We Are</h2>
+  <p class="section-sub">
+    Greenline Ltd is a sustainability-driven construction solutions company
+    focused on waste recovery, sanitation services, and the production of
+    eco-friendly building materials.
+  </p>
+
+  <div class="mission">
+    <h3>Our Mission & Vision</h3>
+    <p>
+      Our mission is to reduce landfill waste, lower carbon emissions,
+      and redefine how construction materials are sourced and reused.
+      We envision a future where construction waste becomes a valuable resource,
+      not an environmental burden.
+    </p>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">Our Services</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>On-Site Sanitation</h3>
+      <p>
+        Reliable, compliant sanitation services for construction sites,
+        ensuring worker safety and environmental protection.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Waste Recovery & Processing</h3>
+      <p>
+        We collect, sort, and process construction waste using modern
+        recovery techniques to maximize material reuse.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Sustainable Materials</h3>
+      <p>
+        Manufacturing durable, eco-friendly building materials from
+        recycled construction inputs.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <h2 class="section-title">How It Works</h2>
+  <div class="steps">
+    <div class="step">1. Waste collection from construction sites</div>
+    <div class="step">2. Sorting and material processing</div>
+    <div class="step">3. Sustainable manufacturing</div>
+    <div class="step">4. Distribution back into the market</div>
+  </div>
+</section>
+
+<section id="impact">
+  <h2 class="section-title">Our Impact</h2>
+  <div class="grid">
+    <div class="card"><h3>85% of Waste Recovered</h3><p>Significantly reducing landfill dependency.</p></div>
+    <div class="card"><h3>Lower Carbon Footprint</h3><p>Cleaner production and material reuse.</p></div>
+    <div class="card"><h3>Supporting Green Infrastructure</h3><p>Helping cities build sustainably.</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to Build Sustainably?</h2>
+  <p>Partner with Greenline Ltd and be part of the circular economy.</p>
+  <button onclick="location.href='#contact'">Get in Touch</button>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <textarea rows="4" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Greenline Ltd. All Rights Reserved.
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("nav-links").classList.toggle("show");
+  }
+
+  function closeMenu() {
+    document.getElementById("nav-links").classList.remove("show");
+  }
+
+  const cards = document.querySelectorAll(".card");
+  window.addEventListener("scroll", () => {
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        card.classList.add("show");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
